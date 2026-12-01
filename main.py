@@ -74,7 +74,7 @@ def sr(b,s,d,a,be,pl):
  for m in ms:
   sv=b[:]
   do(b,m,s)
-  sc=-sr(b,-s,d-1,-be,-a,pl+1)
+  sc=-sr(b,-s,d-1,-be,-al,pl+1)
   b[:]=sv
   if sc>al:al=sc;bs=m
   if al>=be:fl=1;break
