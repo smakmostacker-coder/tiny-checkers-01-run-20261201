@@ -8,7 +8,7 @@ for i in range(32):
   r2,f2=r+dr,f+df
   R.append(r2*4+(f2-r2%2)//2 if 0<=r2<8 and 0<=f2<8 else -1)
  N.append(R)
-TT={};ND=[0];BUD=30000
+ND=[0];BUD=30000
 def ds(p,s):
  return range(4) if abs(p)==2 else (0,1) if s>0 else (2,3)
 def jp(b,i,p,s,pa,ac):
@@ -56,29 +56,19 @@ def do(b,m,s):
 def sr(b,s,d,a,be,pl):
  ND[0]+=1
  if ND[0]>BUD:raise TimeoutError
- k=(bytes([x+2 for x in b]),s)
- e=TT.get(k)
- if e and e[0]>=d:
-  sc=e[1]
-  if e[2]==0:return sc
-  if e[2]==1:a=max(a,sc)
-  else:be=min(be,sc)
-  if a>=be:return sc
  if d<=0:return qs(b,s,a,be,8)
  ms,cp=gen(b,s)
  if not ms:return -9999+pl
  if cp:ms.sort(key=len,reverse=True)
  else:ms.sort(key=lambda m:-s*(m[1]//4))
- if e and e[3] and e[3] in ms:ms.remove(e[3]);ms.insert(0,e[3])
- bs=None;fl=2;al=a
+ al=a
  for m in ms:
   sv=b[:]
   do(b,m,s)
   sc=-sr(b,-s,d-1,-be,-al,pl+1)
   b[:]=sv
-  if sc>al:al=sc;bs=m
-  if al>=be:fl=1;break
- TT[k]=(d,al,0 if bs is not None and al>a and al<be else fl,bs)
+  if sc>al:al=sc
+  if al>=be:break
  return al
 def qs(b,s,a,be,qd):
  ND[0]+=1
@@ -109,7 +99,7 @@ def root(b,s):
    for m in (sorted(ms,key=len,reverse=True) if cp else sorted(ms,key=lambda m:-s*(m[1]//4))):
     sv=b[:]
     do(b,m,s)
-    sc=-sr(b,-s,bd-1,-99999,-al,1)
+    sc=-sr(b,-s,bd-1,-99999,99999,1)
     b[:]=sv
     if sc>al:al=sc;bm=m
    bd+=1
