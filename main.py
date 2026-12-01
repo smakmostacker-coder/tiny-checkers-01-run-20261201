@@ -95,13 +95,14 @@ def root(b,s):
  bm=ms[0];bd=1;ND[0]=0;sv0=b[:]
  while bd<=14:
   try:
-   al=-99999
+   al=-99999;nbm=bm
    for m in (sorted(ms,key=len,reverse=True) if cp else sorted(ms,key=lambda m:-s*(m[1]//4))):
     sv=b[:]
     do(b,m,s)
     sc=-sr(b,-s,bd-1,-99999,99999,1)
     b[:]=sv
-    if sc>al:al=sc;bm=m
+    if sc>al:al=sc;nbm=m
+   bm=nbm
    bd+=1
   except TimeoutError:
    b[:]=sv0
