@@ -8,7 +8,7 @@ for i in range(32):
   r2,f2=r+dr,f+df
   R.append(r2*4+(f2-r2%2)//2 if 0<=r2<8 and 0<=f2<8 else -1)
  N.append(R)
-TT={};ND=[0];BUD=6000
+TT={};ND=[0];BUD=30000
 def ds(p,s):
  return range(4) if abs(p)==2 else (0,1) if s>0 else (2,3)
 def jp(b,i,p,s,pa,ac):
@@ -49,7 +49,7 @@ def ev(b,s):
 def do(b,m,s):
  p=b[m[0]];b[m[0]]=0
  for a,z in zip(m,m[1:]):
-  if abs(z//4-a//4)==2:b[(a+z)//2]=0
+  if abs(z//4-a//4)==2:b[(a+z)//2+(a//4)%2]=0
  r=m[-1]//4
  if abs(p)==1 and r==(7 if s>0 else 0):p*=2
  b[m[-1]]=p
@@ -69,6 +69,7 @@ def sr(b,s,d,a,be,pl):
  if not ms:return -9999+pl
  if cp:ms.sort(key=len,reverse=True)
  else:ms.sort(key=lambda m:-s*(m[1]//4))
+ if e and e[3] and e[3] in ms:ms.remove(e[3]);ms.insert(0,e[3])
  bs=None;fl=2;al=a
  for m in ms:
   sv=b[:]
