@@ -12,7 +12,7 @@ How it plays:
 
 - Negamax with alpha-beta pruning, iterative deepening to a fixed node budget (never a clock, so live and replayed trials play the same moves).
 - Transposition table, capture-first move ordering with longest-jump-first, quiescence search on captures.
-- Evaluation: material (man 100, king 200) plus piece-square terms — advancement, centre control, and back-rank guard.
+- Evaluation: material (man 100, king 130) plus piece-square terms — advancement, centre control, and back-rank guard.
 - Full English draughts rules: compulsory captures, multi-jumps, crowning ends the move, kings move and jump in all four diagonal directions.
 
 ## Run

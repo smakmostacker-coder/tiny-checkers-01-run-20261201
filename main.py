@@ -8,7 +8,7 @@ for i in range(32):
   r2,f2=r+dr,f+df
   R.append(r2*4+(f2-r2%2)//2 if 0<=r2<8 and 0<=f2<8 else -1)
  N.append(R)
-ND=[0];BUD=30000
+TT={};ND=[0];BUD=30000
 def ds(p,s):
  return range(4) if abs(p)==2 else (0,1) if s>0 else (2,3)
 def jp(b,i,p,s,pa,ac):
@@ -56,6 +56,13 @@ def do(b,m,s):
 def sr(b,s,d,a,be,pl):
  ND[0]+=1
  if ND[0]>BUD:raise TimeoutError
+ k=(tuple(b),s);e=TT.get(k)
+ if e and e[0]>=d:
+  sc=e[1]
+  if e[2]==0:return sc
+  if e[2]==1:a=max(a,sc)
+  else:be=min(be,sc)
+  if a>=be:return sc
  if d<=0:return qs(b,s,a,be,8)
  ms,cp=gen(b,s)
  if not ms:return -9999+pl
@@ -69,6 +76,8 @@ def sr(b,s,d,a,be,pl):
   b[:]=sv
   if sc>al:al=sc
   if al>=be:break
+ if len(TT)>99999:TT.clear()
+ TT[k]=(d,al,1 if al>=be else (0 if al>a else 2))
  return al
 def qs(b,s,a,be,qd):
  ND[0]+=1
