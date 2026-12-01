@@ -38,14 +38,14 @@ def gen(b,s):
    if l>=0 and not b[l]:q.append((i,l))
  return q,0
 def ev(b,s):
- t=0
+ t=0;m=0;n=0
  for i,p in enumerate(b):
   if not p:continue
-  r=i//4;f=(i%4)*2+r%2;v=100 if abs(p)==1 else 200
-  if abs(p)==1:
-   v+=(r*3 if p>0 else (7-r)*3)+(4 if 2<=f<=5 else 0)+(6 if r==(0 if p>0 else 7) else 0)
-  t+=v if p*s>0 else -v
- return t
+  n+=1;r=i//4;f=(i%4)*2+r%2;u=100 if abs(p)==1 else 130;d=1 if p*s>0 else -1;m+=u*d
+  if abs(p)==1:u+=(r if p>0 else 7-r)*3+(4 if 2<=f<=5 else 0)+(6 if r==(0 if p>0 else 7) else 0)
+  else:u+=3*(min(f,7-f)+min(r,7-r))-6
+  t+=u*d
+ return t+m*(24-n)//96
 def do(b,m,s):
  p=b[m[0]];b[m[0]]=0
  for a,z in zip(m,m[1:]):
@@ -109,7 +109,7 @@ def root(b,s):
    for m in (sorted(ms,key=len,reverse=True) if cp else sorted(ms,key=lambda m:-s*(m[1]//4))):
     sv=b[:]
     do(b,m,s)
-    sc=-sr(b,-s,bd-1,-99999,99999,1)
+    sc=-sr(b,-s,bd-1,-99999,-al,1)
     b[:]=sv
     if sc>al:al=sc;bm=m
    bd+=1
